@@ -1,0 +1,31 @@
+model,condition,present,n,false_positive_rate
+Majority,dark_cave,0,341,0.0
+Majority,dark_cave,1,14,0.0
+Majority,sky_visible,0,231,0.0
+Majority,sky_visible,1,124,0.0
+Majority,open_surface,0,155,0.0
+Majority,open_surface,1,200,0.0
+Raw pixels + LR,dark_cave,0,341,0.06451612903225806
+Raw pixels + LR,dark_cave,1,14,0.07142857142857142
+Raw pixels + LR,sky_visible,0,231,0.05627705627705628
+Raw pixels + LR,sky_visible,1,124,0.08064516129032258
+Raw pixels + LR,open_surface,0,155,0.03225806451612903
+Raw pixels + LR,open_surface,1,200,0.09
+PCA + LR,dark_cave,0,341,0.2903225806451613
+PCA + LR,dark_cave,1,14,0.42857142857142855
+PCA + LR,sky_visible,0,231,0.38095238095238093
+PCA + LR,sky_visible,1,124,0.13709677419354838
+PCA + LR,open_surface,0,155,0.3419354838709677
+PCA + LR,open_surface,1,200,0.26
+AE + LR,dark_cave,0,341,0.31378299120234604
+AE + LR,dark_cave,1,14,0.14285714285714285
+AE + LR,sky_visible,0,231,0.354978354978355
+AE + LR,sky_visible,1,124,0.21774193548387097
+AE + LR,open_surface,0,155,0.23225806451612904
+AE + LR,open_surface,1,200,0.365
+CNN,dark_cave,0,341,0.3225806451612903
+CNN,dark_cave,1,14,0.21428571428571427
+CNN,sky_visible,0,231,0.23376623376623376
+CNN,sky_visible,1,124,0.47580645161290325
+CNN,open_surface,0,155,0.25161290322580643
+CNN,open_surface,1,200,0.37

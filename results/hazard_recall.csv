@@ -1,0 +1,16 @@
+model,hazard,n,recall
+Majority,hostile_present,27,0.0
+Majority,drop_off,41,0.0
+Majority,lava,5,0.0
+Raw pixels + LR,hostile_present,27,0.7777777777777778
+Raw pixels + LR,drop_off,41,0.2682926829268293
+Raw pixels + LR,lava,5,0.4
+PCA + LR,hostile_present,27,0.8148148148148148
+PCA + LR,drop_off,41,0.6585365853658537
+PCA + LR,lava,5,0.8
+AE + LR,hostile_present,27,0.8148148148148148
+AE + LR,drop_off,41,0.7073170731707317
+AE + LR,lava,5,0.6
+CNN,hostile_present,27,0.7777777777777778
+CNN,drop_off,41,0.3170731707317073
+CNN,lava,5,1.0

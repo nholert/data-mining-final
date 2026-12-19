@@ -1,0 +1,4 @@
+split,original,unknown_target,eligible,selected,danger,safe_proxy,trajectories,hostile_present_available_positive,hostile_present_selected_positive,drop_off_available_positive,drop_off_selected_positive,lava_available_positive,lava_selected_positive
+train,1961,33,1928,1928,182,1746,497,114,114,58,58,20,20
+validation,426,11,415,415,86,329,38,31,31,50,50,5,5
+test,436,9,427,427,72,355,34,27,27,41,41,5,5

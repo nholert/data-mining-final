@@ -1,0 +1,17 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+data/cache/
+results/test_predictions_private.csv
+*.pt
+*.pth
+.DS_Store
+# Local credentials and additional generated figures
+.env
+.env.*
+*.pem
+*.key
+figures/03_class_activation_maps_seed_*.png
+!figures/03_class_activation_maps_seed_45.png

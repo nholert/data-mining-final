@@ -1,0 +1,46 @@
+{
+  "revision": "1c74ae3a8e33c16c7daf4e9fc57a830e7f9d95df",
+  "hazards": [
+    "hostile_present",
+    "drop_off",
+    "lava"
+  ],
+  "seed": 42,
+  "caps": {
+    "train": null,
+    "validation": null,
+    "test": null
+  },
+  "image_width_height": [
+    64,
+    36
+  ],
+  "dimensions": [
+    8,
+    16,
+    32,
+    64
+  ],
+  "ae_epochs": 30,
+  "cnn_epochs_limit": 40,
+  "cnn_best_epoch": 36,
+  "cnn_convolutional_layers": 5,
+  "cam_seed": 42,
+  "cam_variants": 5,
+  "selected_dimensions": {
+    "PCA + LR": 64,
+    "AE + LR": 64
+  },
+  "device": "cpu",
+  "quick": false,
+  "elapsed_seconds": 227.8,
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0",
+    "matplotlib": "3.11.2",
+    "Pillow": "12.3.0",
+    "torch": "2.15.0",
+    "requests": "2.34.2"
+  }
+}
