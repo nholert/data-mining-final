@@ -26,7 +26,7 @@ I used the publicly available [CraftSight Minecraft dataset](https://huggingface
 
 | Screenshot | `label_hostile_present` | `label_lava` | `label_drop_off` | `label_dark_cave` | `label_sky_visible` | `label_open_surface` | `danger` (constructed) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| ![Minecraft screenshot](figures/418_fighting (115).webp) | 1 | 0 | 0 | 0 | 1 | 0 | 1 |
+| ![Minecraft screenshot](figures/418_fighting%20%28115%29.webp) | 1 | 0 | 0 | 0 | 1 | 0 | 1 |
 
 Since the original dataset does not have a general danger variable, I constructed one using three existing hazard labels. If at least one of the variables `label_hostile_present`, `label_lava`, or `label_drop_off` has a value of 1, `danger` will have a value of 1. If all three have a value of 0, `danger` will have a value of 0.
 
