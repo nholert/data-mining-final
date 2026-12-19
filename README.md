@@ -15,7 +15,7 @@ The figures are saved in `figures/`, and the numerical results are saved in `res
 ## Problem Statement
 When a bot plays Minecraft, it needs to analyze its surroundings and use this information to decide what action to take. The way it views its surroundings is integral to the decisions it makes. I wanted to explore this first step of how machine learning models view Minecraft, particularly how they recognize danger, and whether compressing images allows models to make these predictions using less visual information.
 
-However, machine learning models may associate environmental features with danger rather than recognizing actual hazards. For instance, a dark cave may be associated with hostile mobs without actually containing any. I wanted to investigate whether models learn to distinguish actual hazards from their surrounding environments and whether this ability is affected by image compression.
+However, machine learning models may associate environmental features with danger rather than recognizing actual hazards. For instance, a dark cave may be associated with hostile mobs without actually containing any. 
 
 This project focuses on two main questions:
 - **How does image compression affect classification performance?**
