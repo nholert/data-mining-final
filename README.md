@@ -253,5 +253,3 @@ One of the main limitations of this project was the size and distribution of the
 
 Another limitation is how I defined danger - while I constructed the danger variable based on three hazards, danger in Minecraft is more complex and often depends on the player's circumstances and surroundings.
 
-## AI Usage Disclaimer 
-I used ChatGPT and Codex to assist with generating, editing, and debugging the code for this project. 
