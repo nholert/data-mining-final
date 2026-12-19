@@ -243,11 +243,6 @@ While I initially thought that the models would be more likely to associate dark
 Although we cannot conclude that these environmental features directly cause incorrect predictions, the differences in false positive rates suggest that models learn different associations between the Minecraft environment and danger, even in the absence of actual hazards.
 
 ## Conclusion and Limitations
-In terms of image compression, I found that a large portion of the original pixel features could be reduced without sacrificing classification performance. I also found that more complex models did not necessarily perform better, with PCA outperforming the autoencoder on the validation set and logistic regression outperforming the CNN.
+In terms of image compression, I found that a large portion of the original pixel features could be reduced without sacrificing classification performance. I also found that more complex models did not necessarily perform better, with PCA outperforming the autoencoder on the validation set and logistic regression outperforming the CNN. When recognizing actual hazards, the class activation maps and differences in false positive rates suggest that models may learn associations between danger and other visual features, such as the surrounding environment or items held by the player.
 
-When recognizing actual hazards, the class activation maps and differences in false positive rates suggest that models may learn associations between danger and other visual features, such as the surrounding environment or items held by the player.
-
-One of the main limitations of this project was the size and distribution of the dataset. Only around 9.4% of the training screenshots were labeled as dangerous, making it more difficult for the models to learn what constitutes danger. Additionally, there were only five screenshots containing lava in the test set, so even though the CNN achieved 100% recall for lava, it is difficult to generalize this result.
-
-Another limitation is how I defined danger - while I constructed the danger variable based on three hazards, danger in Minecraft is more complex and often depends on the player's circumstances and surroundings.
-
+One of the main limitations of this project was the size and distribution of the dataset. Only around 9.4% of the training screenshots were labeled as dangerous, making it more difficult for the models to learn what constitutes danger. Another limitation is how I defined danger - while I constructed the danger variable based on three hazards, danger in Minecraft is more complex and often depends on the player's circumstances and surroundings.
