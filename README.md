@@ -7,7 +7,7 @@ python -m pip install -r requirements.txt
 ```bash
 python run.py --all-images --ae-epochs 30 --cnn-epochs 40 --seed 42 --cam-seed 42 --cam-variants 5 --cpu --revision 1c74ae3a8e33c16c7daf4e9fc57a830e7f9d95df
 ```
-This command automatically downloads the CraftSight dataset, trains the models, and generates the figures and results using the same settings as my analysis. The revision refers to the version of the database I used. 
+This command automatically downloads the CraftSight dataset, trains the models, and generates the figures and results using the same settings as my analysis. The revision parameter refers to the version of the database I used. 
 
 The figures are saved in `figures/`, and the numerical results are saved in `results/`.
 
@@ -102,7 +102,7 @@ model = make_pipeline(
 I used `StandardScaler` to standardize the input features and `class_weight="balanced"` to account for the class imbalance in the training data. The model predicts danger if the resulting score is at least 0.5.
 
 ### Principal Component Analysis (PCA)
-I chose PCA to investigate how much visual information is necessary to recognize danger. Rather than giving logistic regression all 6,912 pixel values, I used PCA to project the images onto a smaller number of principal directions.
+Next, I used PCA to look at how much visual information is necessary to recognize danger. Rather than giving logistic regression all 6,912 pixel values, I used PCA to project the images onto a smaller number of principal directions.
 
 $$
 \mathbf{z} = V_k^T(\mathbf{x}-\boldsymbol{\mu})
@@ -130,7 +130,7 @@ For each dimension, I retained the corresponding number of principal components 
 
 ### Autoencoder 
 
-I wanted to compare PCA with an autoencoder to see if nonlinear compression preserves more useful information for recognizing hazards than linear compression.
+To compare with PCA, I used an autoencoder to see if nonlinear compression preserves more useful information for recognizing hazards than linear compression.
 
 An autoencoder consists of an encoder that compresses the image into a smaller embedding and a decoder that attempts to reconstruct the original image from this embedding. Unlike PCA, the autoencoder uses neural networks with nonlinear activation functions, allowing it to potentially learn more complex relationships between features.
 
@@ -143,7 +143,7 @@ By using the same embedding dimensions and classification algorithm for PCA and 
 
 ### Convolutional Neural Network (CNN)
 
-I chose a CNN to investigate whether learning spatial relationships within images improves hazard recognition. While the previous models operate on flattened images or compressed representations, convolutional layers learn local visual patterns while preserving information about where these patterns occur.
+Finally, I chose a CNN to investigate whether learning spatial relationships within images improves hazard recognition. While the previous models operate on flattened images or compressed representations, convolutional layers learn local visual patterns while preserving information about where these patterns occur.
 
 The CNN was implemented using PyTorch with five convolutional layers. The values in each of the 64 resulting feature maps are averaged, producing a vector of 64 features. A final linear layer then combines these features to predict danger.
 
@@ -170,11 +170,9 @@ self.features = nn.Sequential(
 self.classifier = nn.Linear(64, 1)
 ```
 
-The convolutional layers allow the model to learn and combine local visual patterns into more complex features. Unlike PCA and the autoencoder, the CNN learns its representations directly through the task of classifying danger.
-
 I trained the CNN with five convolutional layers using 3 × 3 kernels and the Adam optimizer with a learning rate of 0.001. The model was trained for 40 epochs with a batch size of 64 using weighted binary cross-entropy as the loss function. I weighted the loss function to account for the smaller number of dangerous screenshots in the training data.
 
-Another reason I chose a CNN was to generate class activation maps, which allows us to examine which regions of a screenshot contribute positively to the model's danger prediction. 
+The convolutional layers allow the model to learn and combine local visual patterns into more complex features. Unlike PCA and the autoencoder, the CNN learns its representations directly through the task of classifying danger. Additionally, a CNN can generate class activation maps, which will allow us to examine which regions of a screenshot contribute positively to the model's danger prediction. 
 
 
 ### Model Comparison and Evaluation
