@@ -82,8 +82,6 @@ def performance_figure(metrics, groups, path):
         ax.grid(axis="y", alpha=0.2)
     fig.suptitle(f"How well does each model recognize visible danger?  |  Held-out test set (n={metrics.n_test.iloc[0]})",
                  fontsize=16, weight="bold", y=1.02)
-    fig.text(0.5, -0.04, "Hazard groups can overlap. No bar is shown when a hazard has no positive test examples.",
-             ha="center", fontsize=10)
     fig.tight_layout()
     save(fig, path)
 
@@ -130,8 +128,6 @@ def environment_figure(context, path):
         ax.legend(frameon=False, fontsize=9, loc="upper left")
     axes[0, 0].set_ylabel("False-positive rate among hazard-negative images")
     fig.suptitle("Do environmental features trigger false alarms?", fontsize=16, weight="bold")
-    fig.text(0.5, -0.035, "Present/absent are dataset labels; unknowns are excluded. Observational associations are not causal.",
-             ha="center", fontsize=10)
     fig.tight_layout()
     save(fig, path)
 
@@ -178,6 +174,4 @@ def cam_figure(model, images, test, prob, revision, hazards, device, seed, path)
         axes[r, 1].text(0, -0.035, f"Predicted danger probability: {prob[idx]:.2f}", transform=axes[r, 1].transAxes,
                         va="top", fontsize=10)
     fig.suptitle("Where does the CNN see danger?", fontsize=18, weight="bold", y=0.97)
-    fig.text(0.5, 0.035, f"One random example per outcome (seed {seed}); warm regions increase the danger logit. Shared color scale.",
-             ha="center", fontsize=9)
     save(fig, path)
