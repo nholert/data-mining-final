@@ -189,7 +189,6 @@ I evaluated the final models on the held-out test set using:
 - **Hazard recall:** The proportion of screenshots containing each hazard that were classified as dangerous.
 - **Environmental false-positive rates:** How often models incorrectly predict danger under different environmental conditions.
 
-Results 
 ## Results
 
 ### Overall Model Performance
@@ -254,5 +253,5 @@ One of the main limitations of this project was the size and distribution of the
 
 Another limitation is how I defined danger - while I constructed the danger variable based on three hazards, danger in Minecraft is more complex and often depends on the player's circumstances and surroundings.
 
-##AI Usage Disclaimer 
+## AI Usage Disclaimer 
 I used ChatGPT and Codex to assist with generating, editing, and debugging the code for this project. 
